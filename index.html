@@ -1531,6 +1531,27 @@ html,body{font-family:var(--wm-sans);background:var(--wm-bg)}
   .tab-arch,.tab-anlyt,.tab-log{display:none!important}
 }
 </style>
+<style>
+/* ══ TOURS REPORT ══ */
+.mbox.tr-rep-box{width:min(1120px,96vw);max-width:96vw;max-height:92vh;display:flex;flex-direction:column;padding:22px 24px}
+.rep-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.rep-top h3{margin:0}
+.rep-presets{display:flex;gap:6px}
+.rep-preset{border:1px solid var(--wm-border);background:#fff;border-radius:50px;padding:6px 14px;font:600 12px var(--wm-sans);color:var(--wm-ink2);cursor:pointer}
+.rep-preset.on{background:var(--wm-ink);border-color:var(--wm-ink);color:#fff}
+.rep-body{display:grid;grid-template-columns:250px 1fr;gap:18px;min-height:0;flex:1}
+.rep-opts{overflow-y:auto;padding-right:4px}
+.rep-lbl{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--wm-muted);margin:14px 0 6px}
+.rep-lbl:first-child{margin-top:0}
+.mbox .rep-chk{display:flex!important;align-items:center;gap:8px;font-size:12.5px;padding:3px 0;cursor:pointer;color:var(--wm-ink);text-transform:none!important;letter-spacing:0!important;margin:0!important}
+.mbox .rep-chk input{width:auto!important;margin:0!important}
+.rep-prev{border:1px solid var(--wm-border);border-radius:10px;overflow:hidden;background:#e9e5dd;min-height:420px}
+.rep-prev iframe{width:100%;height:100%;min-height:420px;border:0;display:block}
+[data-theme="dark"] .rep-preset{background:var(--surface);border-color:var(--border);color:var(--text2)}
+[data-theme="dark"] .rep-preset.on{background:var(--text);color:var(--bg)}
+[data-theme="dark"] .mbox .rep-chk{color:var(--text)}
+@media(max-width:820px){.rep-body{grid-template-columns:1fr;overflow-y:auto}.rep-prev iframe{height:60vh}}
+</style>
 </head>
 <body>
 <!-- ══ LOGIN SCREEN — cinematic intro → split "quiet luxury" (cream/ink), Google only ══ -->
@@ -2059,7 +2080,8 @@ html,body{font-family:var(--wm-sans);background:var(--wm-bg)}
     </div>
     <div class="tr-actionbar">
       <div class="sb" style="max-width:320px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input id="trSrch" placeholder="Пошук туру за назвою або ID..." oninput="renderTours()"></div>
-      <button class="tr-btn" style="display:inline-flex;align-items:center;gap:7px" onclick="openTourBulkImport()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></svg>Масовий імпорт</button>
+      <button class="tr-btn" style="display:inline-flex;align-items:center;gap:7px" onclick="openTourReport()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="17" x2="8" y2="13"/><line x1="12" y1="17" x2="12" y2="11"/><line x1="16" y1="17" x2="16" y2="15"/></svg>Звіт PDF</button>
+<button class="tr-btn" style="display:inline-flex;align-items:center;gap:7px" onclick="openTourBulkImport()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></svg>Масовий імпорт</button>
       <button class="tr-btn" style="display:inline-flex;align-items:center;gap:7px" onclick="openTourDatesBulkImport()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Оновити дати</button>
       <button class="btn-add" onclick="openTourAdd(null)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Додати тур</button>
     </div>
@@ -2293,6 +2315,47 @@ html,body{font-family:var(--wm-sans);background:var(--wm-bg)}
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
         Вийти з акаунту
       </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOURS REPORT -->
+<div class="mbg hide" id="mTourReport">
+  <div class="mbox tr-rep-box">
+    <div class="rep-top">
+      <h3>📊 Звіт по турах</h3>
+      <div class="rep-presets">
+        <button type="button" class="rep-preset" data-p="mgmt" onclick="repPreset('mgmt')">Для керівництва</button>
+        <button type="button" class="rep-preset" data-p="full" onclick="repPreset('full')">Повний звіт</button>
+      </div>
+    </div>
+    <div class="rep-body">
+      <div class="rep-opts">
+        <div class="rep-lbl">Які тури включити</div>
+        <label class="rep-chk"><input type="checkbox" class="rep-st" value="active" onchange="repChanged()">У продажу</label>
+        <label class="rep-chk"><input type="checkbox" class="rep-st" value="needs_update" onchange="repChanged()">Потребує оновлення</label>
+        <label class="rep-chk"><input type="checkbox" class="rep-st" value="draft" onchange="repChanged()">Чернетки</label>
+        <label class="rep-chk"><input type="checkbox" class="rep-st" value="inactive" onchange="repChanged()">Неактивні</label>
+        <label class="rep-chk"><input type="checkbox" class="rep-st" value="archived" onchange="repChanged()">Архів</label>
+        <div class="rep-lbl">Розділи звіту</div>
+        <label class="rep-chk"><input type="checkbox" class="rep-sec" value="sum" onchange="repChanged()">Зведення (цифри)</label>
+        <label class="rep-chk"><input type="checkbox" class="rep-sec" value="att" onchange="repChanged()">Потребує уваги</label>
+        <label class="rep-chk"><input type="checkbox" class="rep-sec" value="dep" onchange="repChanged()">Найближчі виїзди</label>
+        <label class="rep-chk"><input type="checkbox" class="rep-sec" value="reg" onchange="repChanged()">Реєстр турів і буклетів</label>
+        <label class="rep-chk"><input type="checkbox" class="rep-sec" value="tsk" onchange="repChanged()">Відкриті завдання по турах</label>
+        <label class="rep-chk"><input type="checkbox" class="rep-sec" value="chg" onchange="repChanged()">Зміни за 14 днів</label>
+        <div class="rep-lbl">Горизонт виїздів</div>
+        <select id="repHor" onchange="repChanged()"><option value="30">30 днів</option><option value="60">60 днів</option><option value="90">90 днів</option><option value="180">180 днів</option><option value="0">Усі майбутні</option></select>
+        <div class="rep-lbl">Коментар для керівництва</div>
+        <textarea id="repNote" rows="4" oninput="repChanged(true)" placeholder="Напр.: ключові питання до обговорення…" style="font-family:var(--wm-sans);font-size:12.5px;resize:vertical"></textarea>
+      </div>
+      <div class="rep-prev"><iframe id="repFrame" title="Попередній перегляд звіту"></iframe></div>
+    </div>
+    <div class="mbtns">
+      <button onclick="closeM('mTourReport')">Закрити</button>
+      <button onclick="repCopyText()">Скопіювати текстом</button>
+      <button onclick="repCSV()">CSV (Excel)</button>
+      <button class="mprim" onclick="repPrint()">Зберегти як PDF</button>
     </div>
   </div>
 </div>
@@ -3689,6 +3752,235 @@ function renderTours(){
     </article>`;
   }).join('');
 }
+/* ══════════ ЗВІТ ПО ТУРАХ ══════════ */
+const REP_ST_ORDER=['active','needs_update','draft','inactive','archived'];
+const REP_ST_COL={active:'#6e8f57',needs_update:'#b04a38',draft:'#8c8577',inactive:'#a39b8c',archived:'#c9c2b6'};
+const REP_TIER={green:['#6e8f57','актуальний'],orange:['#c08a2e','варто переглянути'],red:['#b04a38','застарілий']};
+const REP_PRESETS={
+  mgmt:{st:['active','needs_update','draft'],hor:90,sec:['sum','att','dep']},
+  full:{st:['active','needs_update','draft','inactive'],hor:180,sec:['sum','att','dep','reg','tsk','chg']}
+};
+let _repTimer=null,_repDirty=false;
+function openTourReport(){ repPreset('mgmt'); openM('mTourReport'); }
+function repPreset(p){
+  const c=REP_PRESETS[p];
+  document.querySelectorAll('.rep-st').forEach(x=>x.checked=c.st.includes(x.value));
+  document.querySelectorAll('.rep-sec').forEach(x=>x.checked=c.sec.includes(x.value));
+  document.getElementById('repHor').value=String(c.hor);
+  document.querySelectorAll('.rep-preset').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  repRefresh(true);
+}
+function repChanged(slow){
+  if(!slow) document.querySelectorAll('.rep-preset').forEach(b=>b.classList.remove('on'));
+  repRefresh(false);
+}
+function repOpts(){
+  return {
+    st:[...document.querySelectorAll('.rep-st:checked')].map(x=>x.value),
+    sec:[...document.querySelectorAll('.rep-sec:checked')].map(x=>x.value),
+    hor:Number(document.getElementById('repHor').value)||0,
+    note:document.getElementById('repNote').value.trim()
+  };
+}
+function repRefresh(now){
+  clearTimeout(_repTimer); _repDirty=true;
+  const go=()=>{ _repDirty=false; document.getElementById('repFrame').srcdoc=buildToursReport(repOpts(),false); };
+  if(now) go(); else _repTimer=setTimeout(go,250);
+}
+function repPrint(){
+  const f=document.getElementById('repFrame');
+  const doPrint=()=>{
+    const old=document.title; document.title='Waymark — Звіт по турах '+kyivDateISO();
+    try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){ repOpenWindow(); }
+    setTimeout(()=>{document.title=old;},1500);
+  };
+  if(_repDirty){ repRefresh(true); setTimeout(doPrint,700); } else doPrint();
+}
+function repOpenWindow(){
+  const url=URL.createObjectURL(new Blob([buildToursReport(repOpts(),true)],{type:'text/html;charset=utf-8'}));
+  if(!window.open(url,'_blank')) alert('Браузер заблокував нове вікно. Дозвольте спливні вікна для цього сайту.');
+}
+
+/* ── Дані по турах ── */
+function repDaysTo(iso){ return Math.round((Date.parse(iso+'T00:00:00Z')-Date.parse(kyivDateISO()+'T00:00:00Z'))/864e5); }
+function repInfo(t){
+  const today=kyivDateISO(), ups=tourUpcomingDates(t), nxt=ups[0]||'';
+  const tk=tasks.filter(x=>x.tourId===t.id&&!x.arch&&x.status!=='done');
+  return {t,ups,nxt,dTo:nxt?repDaysTo(nxt):null,tier:tourPdfTier(t),pd:tourPdfDaysAgo(t),tk,od:tk.filter(x=>x.deadline&&x.deadline<today)};
+}
+function repScope(o){
+  return tours.filter(t=>o.st.includes(t.status)).map(repInfo).sort((a,b)=>
+    REP_ST_ORDER.indexOf(a.t.status)-REP_ST_ORDER.indexOf(b.t.status)
+    ||(a.nxt||'9').localeCompare(b.nxt||'9')||(a.t.title||'').localeCompare(b.t.title||''));
+}
+// Прапорці проблем: 'c' — критично, 'w' — потребує уваги
+function repFlags(i){
+  const t=i.t,f=[],live=t.status==='active'||t.status==='needs_update';
+  const badPdf=i.tier===null||i.tier==='red';
+  if(i.nxt&&i.dTo<=30&&badPdf) f.push(['c','Виїзд через '+i.dTo+' '+uaDaysWord(i.dTo)+', а буклет '+(i.tier===null?'відсутній':'застарілий')]);
+  else if(live&&i.tier===null) f.push(['c','Тур у роботі, але буклета немає']);
+  else if(i.tier==='red') f.push(['w','Буклет застарів'+(i.pd!==null?' ('+i.pd+' '+uaDaysWord(i.pd)+' без оновлення)':'')]);
+  if(t.status==='needs_update') f.push(['w','Позначений як «Потребує оновлення»']);
+  if(live&&!t.site_url) f.push(['w','Немає посилання на сторінку туру на сайті']);
+  if(live&&!t.checkpoint_price) f.push(['w','Не вказано ціну Check point']);
+  if(i.od.length) f.push(['w','Прострочених завдань: '+i.od.length]);
+  return f;
+}
+
+/* ── Розділи звіту ── */
+function repDot(c){ return '<u class="dot" style="background:'+c+'"></u>'; }
+function repBar(a){
+  a=a.filter(x=>x[0]); if(!a.length) return '';
+  return '<div class="bar">'+a.map(x=>'<i style="flex:'+x[0]+';background:'+x[1]+'"></i>').join('')+'</div><div class="lg">'+a.map(x=>'<span><u style="background:'+x[1]+'"></u>'+x[2]+' — <b>'+x[0]+'</b></span>').join('')+'</div>';
+}
+function repSecSum(S){
+  const n=f=>S.filter(f).length, cnt=s=>n(i=>i.t.status===s);
+  const nb=n(i=>i.tier===null), red=n(i=>i.tier==='red'), org=n(i=>i.tier==='orange'), grn=n(i=>i.tier==='green');
+  const soon=n(i=>i.nxt&&i.dTo<=30), nodate=n(i=>!i.nxt);
+  const open=S.reduce((s,i)=>s+i.tk.length,0), od=S.reduce((s,i)=>s+i.od.length,0);
+  const k=(v,l,c)=>'<div class="k"><b'+(c?' style="color:'+c+'"':'')+'>'+v+'</b><span>'+l+'</span></div>';
+  return '<h2>Зведення</h2><div class="kp">'
+    +k(S.length,'турів у звіті')+k(soon,'виїздів у найближчі 30 днів')
+    +k(nodate,'без майбутніх дат виїзду',nodate?'#96382a':'')
+    +k(nb+red,'буклет відсутній або застарілий',nb+red?'#96382a':'')
+    +k(open,'відкритих завдань'+(od?', прострочено '+od:''),od?'#96382a':'')+'</div>'
+    +'<div class="two"><div><h4>За статусом</h4>'+repBar(REP_ST_ORDER.map(s=>[cnt(s),REP_ST_COL[s],TOUR_STATUS_LABELS[s]]))+'</div>'
+    +'<div><h4>Стан буклетів</h4>'+repBar([[grn,'#6e8f57','актуальні'],[org,'#c08a2e','варто переглянути'],[red,'#b04a38','застарілі'],[nb,'#d9d3c7','немає']])+'</div></div>';
+}
+function repSecAtt(S){
+  const L=S.map(i=>({i,f:repFlags(i)})).filter(x=>x.f.length);
+  const crit=x=>x.f.some(y=>y[0]==='c');
+  L.sort((a,b)=>(crit(a)?0:1)-(crit(b)?0:1)||(a.i.nxt||'9').localeCompare(b.i.nxt||'9'));
+  if(!L.length) return '<h2>Потребує уваги</h2><p class="ok">Усе гаразд: проблемних турів не виявлено.</p>';
+  return '<h2>Потребує уваги <small>'+L.length+'</small></h2>'+L.map(x=>'<div class="at '+(crit(x)?'c':'w')+'"><div class="at-h"><b>'+esc(x.i.t.title||'Без назви')+'</b><span>'+esc(x.i.t.id)+' · '+TOUR_STATUS_LABELS[x.i.t.status]+(x.i.nxt?' · виїзд '+fmtTourDateShort(x.i.nxt):'')+'</span></div><ul>'+x.f.map(y=>'<li class="'+y[0]+'">'+esc(y[1])+'</li>').join('')+'</ul></div>').join('');
+}
+function repSecDep(S,hor){
+  const R=[];
+  S.forEach(i=>i.ups.forEach(d=>{ const n=repDaysTo(d); if(!hor||n<=hor) R.push({i,d,n}); }));
+  R.sort((a,b)=>a.d.localeCompare(b.d)||(a.i.t.title||'').localeCompare(b.i.t.title||''));
+  const ttl='<h2>Найближчі виїзди <small>'+(hor?'на '+hor+' днів':'усі майбутні')+' · '+R.length+'</small></h2>';
+  if(!R.length) return ttl+'<p class="ok">У цей період виїздів немає.</p>';
+  const CAP=150; let m='',out='';
+  R.slice(0,CAP).forEach(r=>{
+    const dt=new Date(r.d+'T00:00:00Z'), mo=dt.toLocaleDateString('uk-UA',{month:'long',year:'numeric',timeZone:'UTC'});
+    if(mo!==m){ m=mo; out+='<tr class="grp"><td colspan="5">'+mo+'</td></tr>'; }
+    const tr=REP_TIER[r.i.tier], wd=dt.toLocaleDateString('uk-UA',{weekday:'short',timeZone:'UTC'});
+    out+='<tr><td class="nw"><b>'+fmtTourDateShort(r.d)+'</b> <span class="mu">'+wd+'</span></td><td class="mu nw">'+(r.n===0?'сьогодні':'через '+r.n+' '+uaDaysWord(r.n))+'</td><td><b>'+esc(r.i.t.title||'Без назви')+'</b> <span class="mu">'+esc(r.i.t.id)+'</span></td><td class="nw">'+repDot(REP_ST_COL[r.i.t.status])+TOUR_STATUS_LABELS[r.i.t.status]+'</td><td class="nw">'+(tr?repDot(tr[0])+tr[1]:repDot('#d9d3c7')+'немає буклета')+'</td></tr>';
+  });
+  return ttl+'<table><thead><tr><th>Дата</th><th></th><th>Тур</th><th>Статус</th><th>Буклет</th></tr></thead><tbody>'+out+'</tbody></table>'+(R.length>CAP?'<p class="mu">…і ще '+(R.length-CAP)+' виїздів (зменште горизонт, щоб побачити всі).</p>':'');
+}
+function repSecReg(S){
+  let g='',out='';
+  S.forEach(i=>{
+    const t=i.t;
+    if(t.status!==g){ g=t.status; out+='<tr class="grp"><td colspan="5">'+TOUR_STATUS_LABELS[g]+' · '+S.filter(x=>x.t.status===g).length+'</td></tr>'; }
+    const tr=REP_TIER[i.tier];
+    const pdf=!t.pdf_url?repDot('#d9d3c7')+'немає':repDot(tr[0])+tr[1]+'<div class="mu">'+(t.pdf_updated_at?'оновлено '+fmtTourDate(t.pdf_updated_at):'дата невідома')+(t.pdf_design_year?' · дизайн '+esc(t.pdf_design_year):'')+'</div>';
+    const dep=i.nxt?'<b>'+fmtTourDateShort(i.nxt)+'</b><div class="mu">'+(i.dTo===0?'сьогодні':'через '+i.dTo+' '+uaDaysWord(i.dTo))+(i.ups.length>1?' · ще '+(i.ups.length-1):'')+'</div>':'<span class="mu">без дати</span>';
+    const pr=t.checkpoint_price?Number(t.checkpoint_price).toFixed(2)+' '+esc(t.currency||'')+(t.city_tax_price?'<div class="mu">City Tax '+Number(t.city_tax_price).toFixed(2)+'</div>':''):'—';
+    out+='<tr><td><b>'+esc(t.title||'Без назви')+'</b><div class="mu">'+esc(t.id)+(t.cities_departure?' · '+esc(t.cities_departure):'')+'</div></td><td class="nw">'+dep+'</td><td>'+pdf+'</td><td class="nw">'+pr+'</td><td class="nw">'+(i.tk.length?i.tk.length+(i.od.length?' <span class="rd">('+i.od.length+' простр.)</span>':''):'—')+'</td></tr>';
+  });
+  return '<h2>Реєстр турів і буклетів <small>'+S.length+'</small></h2><table><thead><tr><th>Тур</th><th>Найближчий виїзд</th><th>Буклет</th><th>Ціна</th><th>Завдань</th></tr></thead><tbody>'+out+'</tbody></table>';
+}
+function repSecTsk(S){
+  const L=S.filter(i=>i.tk.length), today=kyivDateISO();
+  if(!L.length) return '<h2>Відкриті завдання по турах</h2><p class="ok">Відкритих завдань, привʼязаних до турів, немає.</p>';
+  return '<h2>Відкриті завдання по турах <small>'+L.reduce((s,i)=>s+i.tk.length,0)+'</small></h2>'+L.map(i=>'<div class="tb"><h4>'+esc(i.t.title||'Без назви')+' <span class="mu">'+esc(i.t.id)+'</span></h4><table><tbody>'+i.tk.map(x=>'<tr><td>'+esc(x.title||x.note||'Без назви')+'</td><td class="nw"><span class="pill" style="background:'+(STCOL[x.status]||'#ddd')+'">'+(SL[x.status]||x.status)+'</span></td><td class="nw">'+esc(mgr(x.to).name||x.to)+'</td><td class="nw'+(x.deadline&&x.deadline<today?' rd':'')+'">'+(x.deadline?fmtTourDateShort(x.deadline):'—')+'</td></tr>').join('')+'</tbody></table></div>').join('');
+}
+function repSecChg(S){
+  const lim=Date.now()-14*864e5, R=[];
+  S.forEach(i=>(i.t.log||[]).forEach(e=>{ if(Date.parse(e.ts)>=lim) R.push({t:i.t,e}); }));
+  R.sort((a,b)=>b.e.ts.localeCompare(a.e.ts));
+  if(!R.length) return '<h2>Зміни за 14 днів</h2><p class="ok">Змін у досьє не було.</p>';
+  return '<h2>Зміни за 14 днів <small>'+R.length+'</small></h2><table><tbody>'+R.slice(0,40).map(r=>'<tr><td class="nw mu">'+fmtTourDateTime(r.e.ts)+'</td><td><b>'+esc(r.t.title)+'</b></td><td>'+esc(r.e.field)+': <span class="mu">'+esc(r.e.from)+'</span> → '+esc(r.e.to)+'</td><td class="nw mu">'+esc(mgr(r.e.by).name||r.e.by)+'</td></tr>').join('')+'</tbody></table>';
+}
+
+/* ── Документ звіту (A4) ── */
+const REP_CSS=`@page{size:A4;margin:13mm 12mm 15mm}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#e9e5dd;font:12px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;color:#191816}
+main{max-width:210mm;margin:14px auto;background:#fff;padding:14mm 13mm;box-shadow:0 2px 16px rgba(25,24,22,.12)}
+@media print{body{background:#fff}main{max-width:none;margin:0;padding:0;box-shadow:none}}
+@media(max-width:640px){.kp{grid-template-columns:repeat(2,1fr)!important}.two{grid-template-columns:1fr!important}main{padding:14px;margin:0}}
+header{border-bottom:2px solid #191816;padding-bottom:10px;margin-bottom:14px}
+.kick{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#8c6e4a;font-weight:700}
+h1{font:italic 600 30px/1.1 Lora,Georgia,serif;margin:4px 0 6px}
+.meta{font-size:10.5px;color:#6b665a}
+h2{font:600 17px Lora,Georgia,serif;margin:22px 0 8px;padding-bottom:5px;border-bottom:1px solid #ded8ce;break-after:avoid}
+h2 small{font:600 11px 'Plus Jakarta Sans',sans-serif;color:#8c6e4a;margin-left:6px}
+h4{margin:0 0 6px;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:#6b665a}
+.note{background:#f6f4f0;border-left:3px solid #8c6e4a;padding:9px 12px;margin-bottom:12px}
+.note b{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.12em;color:#8c6e4a;margin-bottom:3px}
+.kp{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+.k{border:1px solid #ded8ce;border-radius:8px;padding:9px 10px;background:#faf9f6}
+.k b{display:block;font:600 24px Lora,Georgia,serif;line-height:1.1}
+.k span{font-size:10px;color:#6b665a;line-height:1.3;display:block;margin-top:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bar{display:flex;height:9px;border-radius:5px;overflow:hidden;gap:2px;margin-bottom:6px}
+.bar i{display:block}
+.lg{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:10.5px;color:#545048}
+.lg u,.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;text-decoration:none;vertical-align:1px}
+table{width:100%;border-collapse:collapse;font-size:11px}
+th{text-align:left;font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:#8c8577;padding:5px 6px;border-bottom:1.5px solid #c2b8aa}
+td{padding:6px;border-bottom:1px solid #ece8e0;vertical-align:top}
+thead{display:table-header-group}
+tr{break-inside:avoid}
+tr.grp td{background:#f6f4f0;font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:#545048}
+.mu{color:#8c8577;font-size:10px}
+.nw{white-space:nowrap}
+.rd{color:#b04a38;font-weight:700}
+.ok{color:#4c6b3f;font-style:italic}
+.at{border:1px solid #ded8ce;border-left:4px solid #c08a2e;border-radius:6px;padding:8px 11px;margin-bottom:7px;break-inside:avoid}
+.at.c{border-left-color:#b04a38;background:#fdf6f4}
+.at-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.at-h b{font:600 13.5px Lora,Georgia,serif}
+.at-h span{font-size:10px;color:#8c8577}
+.at ul{margin:4px 0 0;padding-left:16px;font-size:11px}
+.at li.c{color:#96382a;font-weight:600}
+.tb{margin-bottom:10px;break-inside:avoid}
+.pill{border-radius:10px;padding:1px 7px;font-size:9.5px;font-weight:600}
+footer{margin-top:22px;padding-top:8px;border-top:1px solid #ded8ce;font-size:9.5px;color:#8c8577;display:flex;justify-content:space-between}`;
+function buildToursReport(o,autoPrint){
+  const S=repScope(o), stamp=fmtTourDateShort(kyivDateISO())+', '+kyivTimeHM();
+  const fn={sum:()=>repSecSum(S),att:()=>repSecAtt(S),dep:()=>repSecDep(S,o.hor),reg:()=>repSecReg(S),tsk:()=>repSecTsk(S),chg:()=>repSecChg(S)};
+  let body=!o.st.length?'<p class="mu">Оберіть хоча б один статус турів.</p>'
+    :!S.length?'<p class="mu">За вибраними статусами турів немає.</p>'
+    :!o.sec.length?'<p class="mu">Оберіть хоча б один розділ звіту.</p>'
+    :['sum','att','dep','reg','tsk','chg'].filter(s=>o.sec.includes(s)).map(s=>fn[s]()).join('');
+  const who=mgr(curU).name||curU;
+  return '<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Waymark — Звіт по турах '+kyivDateISO()+'</title>'
+    +'<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">'
+    +'<style>'+REP_CSS+'</style></head><body><main>'
+    +'<header><div class="kick">Waymark · Task Management</div><h1>Звіт по турах</h1><div class="meta">Станом на '+stamp+' · Підготував(-ла): '+esc(who)+' · Тури: '+(o.st.map(s=>TOUR_STATUS_LABELS[s]).join(', ')||'—')+'</div></header>'
+    +(o.note?'<div class="note"><b>Коментар</b>'+esc(o.note).replace(/\n/g,'<br>')+'</div>':'')
+    +body+'<footer><span>Waymark — Звіт по турах</span><span>'+stamp+'</span></footer></main>'
+    +(autoPrint?'<script>window.onload=function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(function(){window.print()},300)})}<\/script>':'')
+    +'</body></html>';
+}
+
+/* ── Текстове зведення та CSV ── */
+function repCopyText(){
+  const S=repScope(repOpts());
+  const L=['Звіт по турах · '+fmtTourDateShort(kyivDateISO()),
+    'Турів: '+S.length+' ('+REP_ST_ORDER.map(s=>[s,S.filter(i=>i.t.status===s).length]).filter(x=>x[1]).map(x=>TOUR_STATUS_LABELS[x[0]]+' '+x[1]).join(', ')+')',''];
+  const A=S.map(i=>({i,f:repFlags(i)})).filter(x=>x.f.length);
+  if(A.length){ L.push('Потребує уваги:'); A.forEach(x=>L.push('• '+x.i.t.title+' — '+x.f.map(y=>y[1]).join('; '))); L.push(''); }
+  const D=S.filter(i=>i.nxt).sort((a,b)=>a.nxt.localeCompare(b.nxt)).slice(0,10);
+  if(D.length){ L.push('Найближчі виїзди:'); D.forEach(i=>L.push('• '+fmtTourDateShort(i.nxt)+' — '+i.t.title+(i.tier===null?' (немає буклета)':''))); }
+  const txt=L.join('\n');
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>showToast('Скопійовано','Текстове зведення у буфері обміну')).catch(()=>prompt('Скопіюйте текст:',txt));
+}
+function repCSV(){
+  const S=repScope(repOpts());
+  const h=['ID','Назва','Статус','Міста виїзду','Тривалість (дн.)','Найближчий виїзд','Майбутні дати','Check point дор.','Check point дит.','City Tax дор.','Валюта','Буклет (посилання)','Буклет оновлено','Свіжість буклета','Дизайн буклета','Сторінка на сайті','Відкритих завдань','Прострочених','Проблеми'];
+  const r=S.map(i=>{ const t=i.t; return [t.id,t.title,TOUR_STATUS_LABELS[t.status],t.cities_departure,t.duration_days,fmtTourDateShort(i.nxt),i.ups.map(fmtTourDateShort).join(' '),t.checkpoint_price,t.checkpoint_price_child,t.city_tax_price,t.currency,t.pdf_url,t.pdf_updated_at?fmtTourDate(t.pdf_updated_at):'',i.tier?REP_TIER[i.tier][1]:'немає',t.pdf_design_year,t.site_url,i.tk.length,i.od.length,repFlags(i).map(x=>x[1]).join('; ')]; });
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const csv='\uFEFF'+[h,...r].map(a=>a.map(q).join(';')).join('\r\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download='waymark-tours-'+kyivDateISO()+'.csv'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+
 function openTourAdd(id){
   trCurId=id;
   document.getElementById('trDepInput').value='';
